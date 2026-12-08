@@ -1,0 +1,3 @@
+[{"html":"site/index.html","out":"shots/home-m-full.png","w":390,"h":844,"dpr":1,"full":true},
+ {"html":"site/laptops.html","out":"shots/plp-m-full.png","w":390,"h":844,"dpr":1,"full":true},
+ {"html":"site/product.html","out":"shots/pdp-m-full.png","w":390,"h":844,"dpr":1,"full":true}]

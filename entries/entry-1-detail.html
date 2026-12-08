@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Buyback Device — redesign overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+*{box-sizing:border-box}
+body{width:1600px;height:1700px;overflow:hidden;position:relative;font-family:'Plus Jakarta Sans',sans-serif;color:#0E1A16;
+  background:linear-gradient(180deg,#F4F8F5 0%,#E7EFE9 100%)}
+.top{display:grid;grid-template-columns:1fr 600px;gap:64px;padding:64px 72px 44px;align-items:end}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#0B3B2E}
+.brand svg{width:40px;height:40px}
+.brand em{font-style:normal;color:#0B7A75}
+.brand span.tag{margin-left:14px;height:30px;padding:0 14px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #D6E1DA;font-size:12.5px;font-weight:700;color:#54625B;display:flex;align-items:center;letter-spacing:0}
+h1{font-size:60px;line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:26px 0 0}
+h1 .s{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:#0B7A75;letter-spacing:-.02em;font-size:1.1em}
+.why{font-size:16px;line-height:1.65;color:#3B4943}
+.why b{color:#0E1A16}
+.stage{position:relative;height:1104px}
+.browser{position:absolute;left:64px;top:0;width:930px;border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:0 60px 110px -50px rgba(8,42,32,.5),0 0 0 1px rgba(11,59,46,.1)}
+.bar{height:40px;background:#F3F7F4;border-bottom:1px solid #E2E8E4;display:flex;align-items:center;gap:8px;padding:0 16px}
+.bar i{width:11px;height:11px;border-radius:50%}
+.bar .u{margin-left:16px;height:24px;padding:0 12px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E2E8E4;font-size:11.5px;font-weight:600;color:#54625B;display:flex;align-items:center}
+.browser img{display:block;width:930px}
+.pw{position:absolute}
+.phone{position:relative;width:414px;height:868px;border-radius:58px;background:#0b0c0d;padding:12px;zoom:.585;box-shadow:0 50px 90px -40px rgba(8,42,32,.6),inset 0 0 0 2px #2a2d30}
+.phone .scr{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:#fff}
+.phone .isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;border-radius:18px;background:#000;z-index:4}
+.phone .sb{position:absolute;left:0;right:0;top:0;height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;z-index:3}
+.phone .sb .tm{font:700 15px "Plus Jakarta Sans",sans-serif;color:#0E1A16}
+.phone img{position:absolute;left:0;top:47px;width:390px}
+.phone .home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:#0E1A16;z-index:5}
+.lab{position:absolute;font-size:13px;font-weight:700;color:#28362F;display:flex;align-items:center;gap:10px}
+.lab b{width:26px;height:26px;border-radius:50%;background:#0B3B2E;color:#C7F0DE;font-size:12px;display:grid;place-items:center}
+.ideas{position:absolute;left:64px;top:832px;width:930px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.idea{background:#fff;border-radius:22px;padding:22px 22px 20px;box-shadow:0 0 0 1px rgba(11,59,46,.06),0 20px 40px -30px rgba(8,42,32,.3)}
+.idea .ic{width:46px;height:46px;border-radius:14px;background:#E2F6EC;color:#13694F;display:grid;place-items:center}
+.idea .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.idea b{display:block;font-size:16.5px;letter-spacing:-.02em;margin:14px 0 6px}
+.idea p{margin:0;font-size:13.2px;line-height:1.55;color:#54625B}
+.base{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding:20px 64px 0}
+.card{background:#fff;border-radius:24px;padding:24px 26px;box-shadow:0 0 0 1px rgba(11,59,46,.06)}
+.lb{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0B7A75;margin-bottom:14px}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.sw div{height:64px;border-radius:14px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sw span{position:absolute;left:8px;bottom:6px;font-size:10px;font-weight:700;font-family:'Fira Code',monospace}
+.ty{display:flex;align-items:center;gap:22px;margin-top:16px}
+.ty .aa{font-size:46px;font-weight:700;letter-spacing:-.05em;line-height:1;color:#0B3B2E}
+.ty .aa.s{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:#0B7A75}
+.ty div{font-size:12.5px;color:#54625B;line-height:1.4}
+.ty div b{display:block;color:#0E1A16;font-size:14px}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;font-size:13px;color:#3B4943}
+.idx div{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid #EDF2EE}
+.idx em{font-style:normal;font-weight:800;color:#0B7A75;width:42px;flex:none;font-size:12px}
+</style></head>
+<body>
+<svg style="display:none"><symbol id="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#0B3B2E"/><path d="M26.6 9.6A12 12 0 1 1 9.2 14.4" fill="none" stroke="#9BE8C9" stroke-width="3" stroke-linecap="round"/><path d="M8.2 9.2l.9 5.6 5.4-1.6" fill="none" stroke="#9BE8C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.6 26.4c0-6.6 4.2-11 11.2-11.2.1 7-4.4 11.3-11.2 11.2z" fill="#2FBF83"/><path d="M14.6 26.4l6.6-6.6" stroke="#0B3B2E" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
+<div class="top">
+  <div><div class="brand"><svg viewBox="0 0 40 40"><use href="#lm"/></svg><span>Buyback<em> Device</em></span><span class="tag">E-commerce UI/UX redesign · desktop + mobile · design system</span></div>
+    <h1>A refurbished store built on <span class="s">proof,</span> not promises.</h1></div>
+  <p class="why">Refurbished buyers hesitate over one question — <b>is this device really as good as you say?</b> Every screen answers it: a <b>Device Passport</b> (battery health, 72 checks, warranty) on the hero, every card and the product page, a <b>live configurator</b> where price, EMI and stock update instantly, and Indian essentials built in — ₹ lakh format, PIN-code delivery, no-cost EMI, UPI and instant buyback quotes.</p>
+</div>
+
+<div class="stage">
+  <div class="browser"><div class="bar"><i style="background:#F0B6A6"></i><i style="background:#F2D69A"></i><i style="background:#A9DCC1"></i><span class="u">buybackdevice.com/laptops/macbook-pro-14-2021-m1-pro</span></div><img src="../shots/pdp-top-2x.png" alt="Configurable product page"></div>
+  <div class="pw" style="left:1030px;top:0px"><div class="phone"><div class="scr"><div class="isl"></div><div class="sb"><span class="tm">9:41</span><svg width="70" height="13" viewBox="0 0 70 13"><g fill="#0E1A16"><rect x="0" y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" y="0.5" width="3.2" height="12.5" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.5 6.1a5.4 5.4 0 0 1 7 0l-1.7 1.7a3 3 0 0 0-3.6 0zM37 11.4l-1.9-1.9a2.6 2.6 0 0 1 3.8 0z"/><rect x="46.5" y="1" width="21" height="11" rx="3.3" fill="none" stroke="#0E1A16" stroke-opacity=".45"/><rect x="48.4" y="2.9" width="15" height="7.2" rx="1.8"/><rect x="68.6" y="4.4" width="1.4" height="4" rx=".7" fill-opacity=".45"/></g></svg></div><img src="../shots/m-pdp-2.png" alt=""><div class="home"></div></div></div></div>
+  <div class="pw" style="left:1030px;top:552px"><div class="phone"><div class="scr"><div class="isl"></div><div class="sb"><span class="tm">9:41</span><svg width="70" height="13" viewBox="0 0 70 13"><g fill="#0E1A16"><rect x="0" y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" y="0.5" width="3.2" height="12.5" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.5 6.1a5.4 5.4 0 0 1 7 0l-1.7 1.7a3 3 0 0 0-3.6 0zM37 11.4l-1.9-1.9a2.6 2.6 0 0 1 3.8 0z"/><rect x="46.5" y="1" width="21" height="11" rx="3.3" fill="none" stroke="#0E1A16" stroke-opacity=".45"/><rect x="48.4" y="2.9" width="15" height="7.2" rx="1.8"/><rect x="68.6" y="4.4" width="1.4" height="4" rx=".7" fill-opacity=".45"/></g></svg></div><img src="../shots/m-plp-2.png" alt=""><div class="home"></div></div></div></div>
+  <div class="pw" style="left:1294px;top:44px"><div class="phone"><div class="scr"><div class="isl"></div><div class="sb"><span class="tm">9:41</span><svg width="70" height="13" viewBox="0 0 70 13"><g fill="#0E1A16"><rect x="0" y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" y="0.5" width="3.2" height="12.5" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.5 6.1a5.4 5.4 0 0 1 7 0l-1.7 1.7a3 3 0 0 0-3.6 0zM37 11.4l-1.9-1.9a2.6 2.6 0 0 1 3.8 0z"/><rect x="46.5" y="1" width="21" height="11" rx="3.3" fill="none" stroke="#0E1A16" stroke-opacity=".45"/><rect x="48.4" y="2.9" width="15" height="7.2" rx="1.8"/><rect x="68.6" y="4.4" width="1.4" height="4" rx=".7" fill-opacity=".45"/></g></svg></div><img src="../shots/m-home-3.png" alt=""><div class="home"></div></div></div></div>
+  <div class="pw" style="left:1294px;top:596px"><div class="phone"><div class="scr"><div class="isl"></div><div class="sb"><span class="tm">9:41</span><svg width="70" height="13" viewBox="0 0 70 13"><g fill="#0E1A16"><rect x="0" y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" y="0.5" width="3.2" height="12.5" rx="1"/><path d="M31 3.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.5 6.1a5.4 5.4 0 0 1 7 0l-1.7 1.7a3 3 0 0 0-3.6 0zM37 11.4l-1.9-1.9a2.6 2.6 0 0 1 3.8 0z"/><rect x="46.5" y="1" width="21" height="11" rx="3.3" fill="none" stroke="#0E1A16" stroke-opacity=".45"/><rect x="48.4" y="2.9" width="15" height="7.2" rx="1.8"/><rect x="68.6" y="4.4" width="1.4" height="4" rx=".7" fill-opacity=".45"/></g></svg></div><img src="../shots/m-pdp-3.png" alt=""><div class="home"></div></div></div></div>
+<div class="ideas">
+  <div class="idea"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.8-3.3 8.4-7.5 9.9-4.2-1.5-7.5-5.1-7.5-9.9V6L12 3z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></span><b>Device Passport everywhere</b><p>Battery %, grade, 72/72 checks and warranty travel with the device — hero, cards, product page and the scannable certificate.</p></div>
+  <div class="idea"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><b>One modular configurator</b><p>Condition, chip, memory, storage, colour, network, size — modules switch on per category, from MacBooks to earbuds.</p></div>
+  <div class="idea"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 19.5C5 11 10 5 20 4.5c0 9.5-5.5 15-14 15z"/><path d="M5 19.5c3.5-4.5 6.5-7.5 10.5-9.5"/></svg></span><b>Nature-led, never preachy</b><p>Forest and teal on white, growth-ring artwork and honest CO₂e numbers per device — sustainability as a reason to buy.</p></div>
+</div>
+</div>
+<div class="base">
+  <div class="card"><div class="lb">Palette &amp; type</div>
+    <div class="sw">
+      <div style="background:#06211A"><span style="color:#9BE8C9">06211A</span></div><div style="background:#0B3B2E"><span style="color:#9BE8C9">0B3B2E</span></div><div style="background:#13694F"><span style="color:#E2F6EC">13694F</span></div><div style="background:#0B7A75"><span style="color:#E2F6EC">0B7A75</span></div>
+      <div style="background:#2FBF83"><span style="color:#06211A">2FBF83</span></div><div style="background:#9BE8C9"><span style="color:#0B3B2E">9BE8C9</span></div><div style="background:#F1F6F2"><span style="color:#54625B">F1F6F2</span></div><div style="background:#FFFFFF"><span style="color:#54625B">FFFFFF</span></div>
+    </div>
+    <div class="ty"><span class="aa">Aa</span><div><b>Plus Jakarta Sans</b>UI, headlines &amp; ₹ prices · 400–800</div><span class="aa s" style="margin-left:18px">Aa</span><div><b>Instrument Serif Italic</b>one accent word per headline</div></div>
+  </div>
+  <div class="card"><div class="lb">In this entry · 16 images</div>
+    <div class="idx">
+      <div><em>01</em>Hero — desktop + mobile</div><div><em>09–11</em>Product page · desktop (3)</div>
+      <div><em>02</em>Overview (this board)</div><div><em>12–13</em>Mobile screens (8 phones)</div>
+      <div><em>03–06</em>Homepage · desktop (4)</div><div><em>14</em>Product template · 9 categories</div>
+      <div><em>07–08</em>Product listing · desktop (2)</div><div><em>15–16</em>Design system &amp; handoff</div>
+    </div>
+  </div>
+</div>
+</body></html>

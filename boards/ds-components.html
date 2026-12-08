@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/assets/styles.css"><link rel="stylesheet" href="board.css">
+<style>
+body.board{height:auto;padding-bottom:56px}
+.grid{display:grid;gap:24px;padding:0 64px}
+.st{font-size:11px;font-weight:700;color:#78857E;margin-top:8px;text-align:center}
+.btns{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:18px 18px;align-items:center}
+.btnrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cell{display:flex;flex-direction:column;align-items:flex-start}
+.cell .st{text-align:left}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.anno{position:absolute;font-family:'JetBrains Mono','Fira Code',monospace;font-size:11px;font-weight:600;color:#C94A33;background:#fff;padding:2px 6px;border-radius:6px;box-shadow:0 0 0 1px #F2C9BF;white-space:nowrap;z-index:5}
+.rl{position:absolute;z-index:4;border-color:#E0705A !important}
+.rl.h{height:0;border-top:1.5px dashed}
+.rl.v{width:0;border-left:1.5px dashed}
+.tokrow{display:flex;justify-content:space-between;font-size:12.5px;padding:9px 0;border-bottom:1px solid #E2E8E4}
+.tokrow:last-child{border:0}
+.tokrow span{color:#54625B}
+.mega-crop{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #E2E8E4;height:330px;position:relative}
+.mega-crop img{position:absolute;width:900px;left:-31px;top:-62px}
+</style></head>
+<body class="board" data-img="../site/assets/img/">
+<div class="bh"><div class="t"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg>Buyback Device<i></i><span>Design system v1.0</span></div><div class="r"><b>Components &amp; handoff</b>reusable, tokenised, documented states<em>16 / 16</em></div></div>
+
+<div class="grid" style="grid-template-columns:1.35fr 1fr">
+  <div class="card-b"><div class="lbl">Buttons<small>56 · 48 · 40 heights</small></div>
+    <div class="btnrow">
+      <div class="cell"><a class="btn btn-primary btn-lg">Buy now<svg class="i"><use href="#i-arrow"/></svg></a><span class="st">Primary · default</span></div>
+      <div class="cell"><a class="btn btn-lg" style="background:#13694F;color:#fff">Buy now<svg class="i"><use href="#i-arrow"/></svg></a><span class="st">Hover</span></div>
+      <div class="cell"><a class="btn btn-outline btn-lg"><svg class="i"><use href="#i-bag"/></svg>Add to cart</a><span class="st">Secondary</span></div>
+      <div class="cell"><a class="btn btn-lg is-disabled">Sold out</a><span class="st">Disabled</span></div>
+    </div>
+    <div class="btnrow" style="margin-top:20px">
+      <div class="cell"><a class="btn btn-mint">Configure yours<svg class="i"><use href="#i-arrow"/></svg></a><span class="st">On dark</span></div>
+      <div class="cell"><a class="btn btn-soft">Details</a><span class="st">Soft</span></div>
+      <div class="cell"><a class="btn btn-teal btn-sm"><svg class="i i-sm"><use href="#i-loop"/></svg>Sell / Buyback</a><span class="st">Small · teal</span></div>
+      <div class="cell"><a class="link">How we grade<svg class="i"><use href="#i-arrow"/></svg></a><span class="st">Text link</span></div>
+      <div class="cell"><span style="display:flex;gap:8px"><button class="icon-btn"><svg class="i"><use href="#i-heart"/></svg></button><button class="icon-btn" style="background:var(--forest-800);color:#fff"><svg class="i"><use href="#i-bag"/></svg></button></span><span class="st">Icon</span></div>
+    </div>
+  </div>
+  <div class="card-b"><div class="lbl">Badges &amp; status</div>
+    <div class="badges">
+      <span class="badge b-asnew">As New</span><span class="badge b-good">Good</span><span class="badge b-batt"><svg class="i"><use href="#i-battery"/></svg>Battery 94%</span>
+      <span class="badge b-cert"><svg class="i"><use href="#i-shield"/></svg>Buyback Certified</span><span class="badge b-off">Save ₹1,15,901</span><span class="tag-off" style="position:static">−48%</span>
+      <span class="badge b-low"><svg class="i"><use href="#i-clock"/></svg>Only 3 left</span><span class="badge b-eco"><svg class="i"><use href="#i-leaf"/></svg>212 kg CO₂e saved</span><span class="badge b-line">16 GB · 1 TB</span>
+    </div>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:22px"><span class="rating"><span class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span>4.9<span>(1,248)</span></span>
+      <span class="swatches"><i class="sw is-on" style="background:#7d8186"></i><i class="sw" style="background:#dfe2e5"></i><i class="sw" style="background:#2e3440"></i><i class="sw" style="background:#e8e1d5"></i></span>
+      <span class="toggle is-on"></span><span class="check is-on"></span><span class="radio is-on"></span><span class="check"></span></div>
+  </div>
+</div>
+
+<div class="grid" style="grid-template-columns:1.35fr 1fr;margin-top:24px">
+  <div class="card-b"><div class="lbl">Configurator selectors<small>one component, every spec type</small></div>
+    <div class="opt-grid g4">
+      <div><button class="opt" style="width:100%"><b>512 GB</b><span class="delta">Included</span></button><div class="st">Default</div></div>
+      <div><button class="opt is-on" style="width:100%"><b>1 TB</b><span class="delta">+ ₹10,000</span></button><div class="st">Selected</div></div>
+      <div><button class="opt" style="width:100%;box-shadow:inset 0 0 0 1.5px var(--ink-400)"><b>2 TB</b><span class="delta">+ ₹24,000</span></button><div class="st">Hover</div></div>
+      <div><button class="opt is-off" style="width:100%"><b>64 GB</b><small>Notify me</small></button><div class="st">Out of stock</div></div>
+    </div>
+    <div class="opt-grid g2" style="margin-top:18px">
+      <button class="opt cond-card"><span class="radio"></span><span><b>Good</b><small>Light marks · battery ≥ 85%</small></span><span class="price-s num">₹1,15,999</span></button>
+      <button class="opt cond-card is-on"><span class="radio"></span><span><b>As New</b><small>Flawless · battery ≥ 90%</small></span><span class="price-s num">₹1,23,999<small>Most popular</small></span></button>
+    </div>
+    <div style="display:flex;gap:24px;align-items:center;margin-top:20px">
+      <div class="seg"><button>Good</button><button class="is-on">As New</button></div>
+      <div class="seg"><button>128 GB</button><button class="is-on">256 GB</button><button class="is-off">512 GB</button></div>
+      <span class="small muted" style="font-weight:600">Compact card selector · 32 px</span>
+    </div>
+    <div class="battery" style="margin-top:20px">
+      <div class="gauge"><svg viewBox="0 0 80 80" width="100%" height="100%"><circle cx="40" cy="40" r="33" fill="none" stroke="#fff" stroke-width="7"/><circle cx="40" cy="40" r="33" fill="none" stroke="#119A92" stroke-width="7" stroke-linecap="round" stroke-dasharray="195 208" transform="rotate(-90 40 40)"/></svg><b class="num">94%</b></div>
+      <div class="txt"><b>Battery health module</b><p>Shown for laptops, phones, tablets, watches and earbuds — hidden for desktops and parts.</p></div>
+    </div>
+  </div>
+  <div class="card-b"><div class="lbl">Inputs &amp; PIN code checker</div>
+    <label class="search" style="flex:none"><svg class="i"><use href="#i-search"/></svg><span>Search MacBook, iPhone, ThinkPad…</span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></label>
+    <div style="display:grid;gap:12px;margin-top:16px">
+      <div class="field"><svg class="i i-sm"><use href="#i-pin"/></svg>Enter delivery PIN code</div>
+      <div class="field is-focus"><svg class="i i-sm" style="color:var(--teal-600)"><use href="#i-pin"/></svg><b class="num">6020</b><span style="width:1.5px;height:20px;background:var(--teal-600)"></span></div>
+      <div class="field is-ok"><svg class="i i-sm" style="color:var(--teal-600)"><use href="#i-pin"/></svg><b class="num">602001</b><span class="small muted">Delivery by Thu, 10 Dec · free</span><svg class="i i-sm" style="margin-left:auto;color:var(--green-500)"><use href="#i-check"/></svg></div>
+      <div class="field is-err"><svg class="i i-sm" style="color:var(--coral-600)"><use href="#i-pin"/></svg><b class="num">999999</b><span class="small" style="color:var(--coral-600);font-weight:600">We don't deliver here yet</span></div>
+    </div>
+    <div style="margin-top:18px"><div class="range" style="margin:0 6px"><i></i><b style="left:calc(14% - 11px)"></b><b style="left:calc(62% - 11px)"></b></div><div class="range-vals"><span><small>Min</small>₹25,000</span><span><small>Max</small>₹1,75,000</span></div></div>
+  </div>
+</div>
+
+<div class="grid" style="grid-template-columns:330px 330px 1fr;margin-top:24px;align-items:start">
+  <div><div class="lbl" style="margin-bottom:12px">Configurable deal card</div><div data-deal="0"></div></div>
+  <div style="position:relative"><div class="lbl" style="margin-bottom:12px">Listing card · redlines</div><div data-list="1" data-cmp="1" id="lc"></div>
+    <span class="rl h" style="left:8px;right:8px;top:30px"></span>
+    <span class="anno" style="left:118px;top:24px">card r 24 · media r 18</span>
+    <span class="anno" style="right:8px;top:296px">pad 16 / 18</span>
+    <span class="anno" style="right:8px;top:356px">gap 12</span>
+    <span class="anno" style="left:120px;top:248px">badge h 26</span>
+  </div>
+  <div style="display:grid;gap:20px">
+    <div class="card-b" style="padding:26px"><div class="lbl">Device Passport component</div>
+      <div class="passport" style="position:relative;box-shadow:var(--e2);width:auto">
+        <div class="top"><span class="seal"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Device Passport</b><small>BBD-MBP14-118207</small></div><span class="badge b-asnew" style="margin-left:auto">As New</span></div>
+        <div class="rows"><div class="row">Battery health<b><span class="meter"><i style="width:94%"></i></span>94%</b></div><div class="row">Inspection<b><svg class="i i-sm" style="color:var(--green-500)"><use href="#i-check"/></svg>72 / 72 passed</b></div><div class="row">Warranty<b>12 months</b></div></div>
+      </div></div>
+    <div class="card-b" style="padding:26px"><div class="lbl">Handoff tokens<small>CSS variables · same names in Figma</small></div>
+      <div class="tokrow"><span>Primary action</span><span class="tok">--forest-800 · #0B3B2E</span></div>
+      <div class="tokrow"><span>Selected option ring</span><span class="tok">--teal-600 · 2px inset</span></div>
+      <div class="tokrow"><span>Card radius · padding</span><span class="tok">--r-lg 20–24 · --s5 24</span></div>
+      <div class="tokrow"><span>Floating elevation</span><span class="tok">--e3</span></div>
+      <div class="tokrow"><span>Price format</span><span class="tok">Intl en-IN · ₹1,23,999</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid" style="grid-template-columns:1.35fr 1fr;margin-top:24px">
+  <div class="card-b"><div class="lbl">Mega menu · category navigation</div><div class="mega-crop"><img src="../shots/mega.png" alt=""></div></div>
+  <div class="card-b"><div class="lbl">Navigation patterns</div>
+    <div class="tabs" style="display:inline-flex"><a class="is-on">All deals</a><a>Laptops</a><a>Phones</a><a>Under ₹40,000</a></div>
+    <div class="crumbs" style="padding:18px 0 6px"><a>Home</a><svg class="i"><use href="#i-right"/></svg><a>Laptops</a><svg class="i"><use href="#i-right"/></svg><b>MacBook Pro 14″ (2021)</b></div>
+    <div class="pages" style="margin:10px 0 18px"><a><svg class="i i-sm"><use href="#i-left"/></svg></a><a class="is-on">1</a><a>2</a><a>3</a><a style="box-shadow:none">…</a><a>45</a><a><svg class="i i-sm"><use href="#i-right"/></svg></a></div>
+    <div class="applied" style="margin:0"><span>Battery 85%+<svg class="i"><use href="#i-x"/></svg></span><span>₹25,000 – ₹1,75,000<svg class="i"><use href="#i-x"/></svg></span><a>Clear all</a></div>
+  </div>
+</div>
+<script src="../site/assets/app.js"></script>
+</body></html>

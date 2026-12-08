@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "html": "entry-1.html",
+      "width": 1600,
+      "height": 1200,
+      "scale": 2,
+      "detail": "entry-1-detail.html",
+      "detail_width": 1600,
+      "detail_height": 1700,
+      "title": "Buyback Device: Proof-First Refurbished Store UI",
+      "description": "Proof-first redesign for Buyback Device: a Device Passport (battery health, 72-point checks, warranty) on the hero, every card and the configurable product page, where price, EMI, stock and summary update live; plus PIN-code delivery, UPI/COD and instant buyback quotes. Forest #0B3B2E, teal #0B7A75 and mint on white; Plus Jakarta Sans with Instrument Serif accents. Images 3-16: homepage, listing and product page on desktop, 8 mobile screens, one template for all 9 device categories, design system. On award: responsive HTML/CSS source of every page, design tokens, SVG device and icon library (Figma-ready), PNG/JPG of every screen in every size, font list (free Google Fonts). Unlimited revisions, any change (colour, font, layout, text) delivered within a few hours - rate or comment and I will revise. Live: {{LIVE_URL}} Code: {{REPO_URL}}",
+      "pdf": false,
+      "more": [
+        "pages/03-home-1.png",
+        "pages/04-home-2.png",
+        "pages/05-home-3.png",
+        "pages/06-home-4.png",
+        "pages/07-plp-1.png",
+        "pages/08-plp-2.png",
+        "pages/09-pdp-1.png",
+        "pages/10-pdp-2.png",
+        "pages/11-pdp-3.png",
+        "pages/12-mobile-home.png",
+        "pages/13-mobile-shop.png",
+        "pages/14-product-templates.png",
+        "pages/15-design-foundations.png",
+        "pages/16-design-components.png"
+      ],
+      "model": "opus"
+    }
+  ]
+}

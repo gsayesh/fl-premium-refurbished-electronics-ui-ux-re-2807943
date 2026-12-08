@@ -1,0 +1,25 @@
+/* Buyback Device design tokens — import before components */
+:root{
+  /* colour — brand */
+  --forest-950:#06211A; --forest-900:#082A20; --forest-800:#0B3B2E; --forest-700:#0F4D3B;
+  --green-600:#13694F; --green-500:#1B8A63; --leaf-400:#2FBF83;
+  --teal-700:#085F5B; --teal-600:#0B7A75; --teal-500:#119A92; --teal-100:#D3EFEB; --teal-50:#EAF7F5;
+  --mint-300:#9BE8C9; --mint-200:#C7F0DE; --mint-100:#E2F6EC;
+  /* colour — surfaces & neutrals */
+  --sage-200:#D9E4DC; --sage-100:#E8EFEA; --sage-50:#F1F6F2; --paper:#F7F8F4; --white:#FFFFFF;
+  --ink-900:#0E1A16; --ink-700:#28362F; --ink-500:#54625B; --ink-400:#78857E; --ink-300:#A6B1AB;
+  --line:#E2E8E4; --line-strong:#CAD5CE;
+  /* colour — feedback */
+  --amber-500:#E39A2D; --amber-100:#FCF0DC; --coral-600:#C94A33; --coral-100:#FBE6E0;
+  /* type */
+  --f-sans:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif:'Instrument Serif', Georgia, serif;
+  /* radius */
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  /* elevation */
+  --e1:0 1px 2px rgba(14,26,22,.06), 0 1px 1px rgba(14,26,22,.03);
+  --e2:0 10px 28px -12px rgba(11,59,46,.20), 0 2px 6px rgba(14,26,22,.05);
+  --e3:0 34px 70px -24px rgba(8,42,32,.34), 0 12px 28px -14px rgba(14,26,22,.16);
+  /* spacing (8-pt) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+}

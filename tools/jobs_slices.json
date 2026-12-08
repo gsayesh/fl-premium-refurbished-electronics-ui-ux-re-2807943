@@ -1,0 +1,65 @@
+[
+{
+"html": "boards/03-home-1.html",
+"out": "pages/03-home-1.png",
+"w": 1600,
+"h": 2139,
+"dpr": 1.0
+},
+{
+"html": "boards/04-home-2.html",
+"out": "pages/04-home-2.png",
+"w": 1600,
+"h": 2227,
+"dpr": 1.0
+},
+{
+"html": "boards/05-home-3.html",
+"out": "pages/05-home-3.png",
+"w": 1600,
+"h": 1891,
+"dpr": 1.0
+},
+{
+"html": "boards/06-home-4.html",
+"out": "pages/06-home-4.png",
+"w": 1600,
+"h": 2398,
+"dpr": 1.0
+},
+{
+"html": "boards/07-plp-1.html",
+"out": "pages/07-plp-1.png",
+"w": 1600,
+"h": 1848,
+"dpr": 1.0
+},
+{
+"html": "boards/08-plp-2.html",
+"out": "pages/08-plp-2.png",
+"w": 1600,
+"h": 2217,
+"dpr": 1.0
+},
+{
+"html": "boards/09-pdp-1.html",
+"out": "pages/09-pdp-1.png",
+"w": 1600,
+"h": 2488,
+"dpr": 0.965
+},
+{
+"html": "boards/10-pdp-2.html",
+"out": "pages/10-pdp-2.png",
+"w": 1600,
+"h": 2040,
+"dpr": 1.0
+},
+{
+"html": "boards/11-pdp-3.html",
+"out": "pages/11-pdp-3.png",
+"w": 1600,
+"h": 2387,
+"dpr": 1.0
+}
+]

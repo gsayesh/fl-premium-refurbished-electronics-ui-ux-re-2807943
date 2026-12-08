@@ -1,0 +1,34 @@
+/* shared presentation-board chrome (not part of the product UI) */
+html,body{margin:0}
+body.board{width:1600px;background:#E9F0EB;font-family:'Plus Jakarta Sans',sans-serif;color:#0E1A16;overflow:hidden;position:relative}
+.bh{display:flex;justify-content:space-between;align-items:center;height:92px;padding:0 64px}
+.bh .t{display:flex;align-items:center;gap:14px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#0B3B2E}
+.bh .t svg{width:34px;height:34px}
+.bh .t i{width:1px;height:22px;background:#B9C8BF}
+.bh .t span{font-weight:600;color:#54625B;letter-spacing:0;font-size:15px}
+.bh .r{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;color:#28362F}
+.bh .r b{font-weight:800;color:#0B3B2E}
+.bh .r em{font-style:normal;height:32px;padding:0 14px;border-radius:99px;background:#0B3B2E;color:#C7F0DE;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.04em}
+.frame{margin:0 80px;border-radius:18px 18px 0 0;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(8,42,32,.35),0 0 0 1px rgba(11,59,46,.08)}
+.frame.rb{border-radius:18px}
+.chrome{height:44px;background:#F4F7F5;border-bottom:1px solid #E2E8E4;display:flex;align-items:center;gap:8px;padding:0 18px}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#D9E2DC}
+.chrome i:nth-child(1){background:#F0B6A6}.chrome i:nth-child(2){background:#F2D69A}.chrome i:nth-child(3){background:#A9DCC1}
+.chrome .url{margin-left:18px;height:28px;flex:0 0 420px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E2E8E4;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12.5px;color:#54625B;font-weight:600}
+.slice{position:relative;overflow:hidden;width:1440px}
+.slice img{display:block;width:1440px}
+.foot-note{position:absolute;left:80px;right:80px;bottom:0;height:40px}
+.card-b{background:#fff;border-radius:28px;box-shadow:0 0 0 1px rgba(11,59,46,.06),0 24px 48px -32px rgba(8,42,32,.25);padding:32px;position:relative}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0B7A75;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.lbl small{margin-left:auto;font-size:11.5px;letter-spacing:.04em;text-transform:none;color:#78857E;font-weight:600}
+.tok{font-family:'JetBrains Mono','Fira Code',monospace;font-size:11.5px;color:#54625B}
+.phone{position:relative;width:414px;height:868px;border-radius:58px;background:#0b0c0d;padding:12px;box-shadow:0 50px 90px -40px rgba(8,42,32,.55),inset 0 0 0 2px #2a2d30;transform-origin:top left}
+.phone .scr{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:#fff}
+.phone .sb{position:absolute;left:0;right:0;top:0;height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:700 15px 'Plus Jakarta Sans';z-index:3}
+.phone .isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;border-radius:18px;background:#000;z-index:4}
+.phone .shot{position:absolute;left:0;top:47px;width:390px}
+.phone .home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:#0E1A16;z-index:5}
+.cap{font-size:13px;font-weight:700;color:#28362F;margin-top:18px;display:flex;align-items:center;gap:10px}
+.cap b{width:26px;height:26px;border-radius:50%;background:#0B3B2E;color:#C7F0DE;font-size:12px;display:grid;place-items:center}
+.cap span{font-weight:500;color:#54625B}

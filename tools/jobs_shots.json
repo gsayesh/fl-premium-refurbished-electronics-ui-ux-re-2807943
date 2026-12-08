@@ -1,0 +1,5 @@
+[{"html":"site/index.html","out":"shots/home-d.png","w":1440,"h":900,"dpr":1,"full":true},
+ {"html":"site/laptops.html","out":"shots/plp-d.png","w":1440,"h":900,"dpr":1,"full":true},
+ {"html":"site/product.html","out":"shots/pdp-d.png","w":1440,"h":900,"dpr":1,"full":true},
+ {"html":"site/index.html","out":"shots/home-top-2x.png","w":1440,"h":900,"dpr":2},
+ {"html":"site/product.html","out":"shots/pdp-top-2x.png","w":1440,"h":1180,"dpr":2}]

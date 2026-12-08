@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/assets/styles.css"><link rel="stylesheet" href="board.css">
+<style>
+body.board{height:auto;padding-bottom:56px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 64px 30px}
+.intro h1{font-size:46px;line-height:1.05;letter-spacing:-.04em;font-weight:700;margin-top:12px}
+.intro h1 .serif{color:#0B7A75}
+.intro p{max-width:560px;font-size:15.5px;color:#54625B;line-height:1.6}
+.legend{display:flex;gap:14px;margin-top:14px;font-size:12.5px;font-weight:600;color:#54625B}
+.legend span{display:flex;align-items:center;gap:8px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 64px}
+.tp{background:#fff;border-radius:26px;box-shadow:0 0 0 1px rgba(11,59,46,.06),0 24px 48px -34px rgba(8,42,32,.3);overflow:hidden;display:flex;flex-direction:column}
+.tp-media{position:relative;height:178px;margin:8px 8px 0;border-radius:20px;background:linear-gradient(180deg,#F3F7F4,#E6EFE9);display:grid;place-items:center}
+.tp-media img{max-height:146px;max-width:76%}
+.tp-media .badge{position:absolute;left:12px;top:12px}
+.tp-media .tcat{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;background:#fff;font-size:11.5px;font-weight:800;color:#0B3B2E;box-shadow:var(--e1)}
+.tp-media .tcat .i{width:14px;height:14px;color:#0B7A75}
+.tp-body{padding:14px 20px 18px;display:grid;gap:11px}
+.tp-body h4{font-size:17px;letter-spacing:-.02em;line-height:1.25}
+.tp-body .optrow{gap:6px}
+.mods{display:flex;flex-wrap:wrap;gap:5px}
+.mods span{height:22px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:700;display:flex;align-items:center;background:#E2F6EC;color:#13694F}
+.mods span.off{background:none;box-shadow:inset 0 0 0 1px #CAD5CE;color:#A6B1AB;text-decoration:line-through}
+.tp-foot{display:flex;align-items:baseline;gap:8px;padding-top:11px;border-top:1px solid #E2E8E4}
+.tp-foot .price{font-size:21px}
+.tp-foot s{font-size:12.5px;color:#78857E}
+.tp-foot .save{margin-left:auto;font-size:12px}
+</style></head>
+<body class="board" data-img="../site/assets/img/">
+<div class="bh"><div class="t"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg>Buyback Device<i></i><span>Configurable product template</span></div><div class="r"><b>Product page</b>one template · every category in the brief<em>14 / 16</em></div></div>
+<div class="intro">
+  <div><span class="eyebrow">Modular configurator</span><h1>One product page, <span class="serif">nine categories.</span></h1>
+    <div class="legend"><span><span class="mods"><span>Module on</span></span>switched on for the category</span><span><span class="mods"><span class="off">Module off</span></span>hidden automatically</span></div></div>
+  <p>The configurator is assembled from modules — condition, battery health, chip, memory, storage, colour, network, size — that switch on per category. Same layout, same components, no one-off pages to design or build.</p>
+</div>
+<div class="tgrid" id="tg"></div>
+<script src="../site/assets/app.js"></script>
+<script>
+const T=[
+ ['laptop','MacBooks','mbp14-grey.svg','MacBook Pro 14″ (2021)','As New',[['Chip',['M1 Pro 8-core','M1 Pro 10-core','M1 Max'],1],['Memory',['16 GB','32 GB','64 GB'],0,2]],['Condition','Battery','Chip','Memory','Storage','Colour'],[],123999,239900],
+ ['laptop','Windows laptops','thinkpad-black.svg','ThinkPad X1 Carbon Gen 9','Good',[['Processor',['Core i5-1145G7','Core i7-1165G7'],1],['RAM',['16 GB','32 GB'],0]],['Condition','Battery','Processor','RAM','Storage','Windows 11 Pro'],[],44999,169990],
+ ['phone','iPhones','iphone15pro-natural.svg','iPhone 15 Pro','As New',[['Storage',['128 GB','256 GB','512 GB'],1],['Condition',['Good','As New'],1]],['Condition','Battery','Storage','Colour','Face ID test'],[],87999,144900],
+ ['phone','Android phones','galaxy-s23-green.svg','Samsung Galaxy S23 5G','As New',[['Variant',['8 GB + 128 GB','8 GB + 256 GB'],1],['Colour',['Green','Phantom Black','Cream'],0]],['Condition','Battery','Variant','Colour','Dual SIM'],[],38999,79999],
+ ['tablet','Tablets','ipad-air-blue.svg','iPad Air (5th gen) M1','As New',[['Storage',['64 GB','256 GB'],0],['Network',['Wi-Fi','Wi-Fi + Cellular'],0]],['Condition','Battery','Storage','Network','Pencil add-on'],[],38499,59900],
+ ['desktop','Workstations','tower.svg','Dell Precision 3660 Tower','Good',[['CPU',['Core i7-12700','Core i9-12900'],0],['GPU',['RTX A2000 12 GB','RTX A4000 16 GB'],0]],['Condition','CPU','GPU','RAM','Storage'],['Battery'],74999,210000],
+ ['desktop','Desktop PCs','imac-green.svg','iMac 24″ M1 (2021)','As New',[['GPU',['7-core','8-core'],1],['Colour',['Green','Blue','Silver'],0]],['Condition','Chip','Memory','Storage','Colour'],['Battery'],69999,139900],
+ ['watch','Smartwatches','watch-midnight.svg','Apple Watch Series 8','As New',[['Case',['41 mm','45 mm'],1],['Network',['GPS','GPS + Cellular'],0]],['Condition','Battery','Case size','Network','Band'],[],21499,48900],
+ ['buds','Accessories','earbuds.svg','AirPods Pro (2nd gen)','As New',[['Case',['Lightning','USB-C'],1],['Condition',['Good','As New'],1]],['Condition','Battery','Case','New ear tips'],['Storage'],13999,24900]
+];
+const {I,inr}=BB;
+document.getElementById('tg').innerHTML=T.map(([ic,cat,img,title,cond,rows,on,off,p,m])=>`
+<div class="tp"><div class="tp-media"><span class="badge ${cond==='As New'?'b-asnew':'b-good'}">${cond}</span><span class="tcat">${I(ic)}${cat}</span><img src="../site/assets/img/${img}" alt=""></div>
+<div class="tp-body"><h4>${title}</h4>
+${rows.map(([l,o,s,x])=>`<div class="optrow"><span>${l}</span><div class="seg">${o.map((v,k)=>`<button class="${k===s?'is-on':''}${k===x?' is-off':''}">${v}</button>`).join('')}</div></div>`).join('')}
+<div class="mods">${on.map(x=>`<span>${x}</span>`).join('')}${off.map(x=>`<span class="off">${x}</span>`).join('')}</div>
+<div class="tp-foot"><span class="price num">${inr(p)}</span><s class="num">${inr(m)}</s><span class="save">${Math.round((1-p/m)*100)}% off</span></div></div></div>`).join('');
+</script>
+</body></html>

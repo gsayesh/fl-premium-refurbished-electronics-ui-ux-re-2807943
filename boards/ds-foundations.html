@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/assets/styles.css"><link rel="stylesheet" href="board.css">
+<style>
+body.board{height:auto;padding-bottom:56px}
+.grid{display:grid;gap:24px;padding:0 64px}
+.r1{grid-template-columns:420px 1fr}
+.brand-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bt{height:132px;border-radius:20px;display:grid;place-items:center}
+.bt.big{grid-column:1/3;height:150px;background:#F1F6F2}
+.bt .logo{font-size:30px}.bt .logo svg{width:52px;height:52px}
+.bt.dark{background:#082A20}.bt.dark .logo{color:#fff;font-size:22px}.bt.dark .logo svg{width:40px;height:40px}
+.bt.icon{background:linear-gradient(160deg,#E2F6EC,#D3EFEB)}
+.bt.icon svg{width:76px;height:76px;filter:drop-shadow(0 14px 18px rgba(11,59,46,.3))}
+.clear{margin-top:14px;font-size:12.5px;color:#54625B;line-height:1.5}
+.swrow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:12px}
+.sw2{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(11,59,46,.08)}
+.sw2 i{display:block;height:74px}
+.sw2 div{padding:9px 11px 10px;background:#fff}
+.sw2 b{display:block;font-size:12.5px;letter-spacing:-.01em}
+.sw2 .tok{font-size:10.5px;display:block}
+.sw2 .use{display:block;font-size:10.5px;font-weight:700;color:#0B7A75;margin-top:1px;text-transform:capitalize}
+.rowlbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#78857E;margin:6px 0 10px}
+.type{display:grid;grid-template-columns:330px 1fr;gap:36px}
+.fam{border-radius:22px;background:#F1F6F2;padding:24px;margin-bottom:14px}
+.fam .aa{font-size:86px;line-height:1;font-weight:700;letter-spacing:-.05em;color:#0B3B2E}
+.fam .aa.s{font-family:'Instrument Serif';font-style:italic;font-weight:400;letter-spacing:-.02em;color:#0B7A75}
+.fam b{display:block;font-size:16px;margin-top:12px}
+.fam p{font-size:12.5px;color:#54625B;margin-top:2px}
+.fam .w{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.fam .w span{height:24px;padding:0 9px;border-radius:7px;background:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.scale-row{display:grid;grid-template-columns:120px 1fr 190px;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid #E2E8E4}
+.scale-row:last-child{border-bottom:0}
+.scale-row .nm{font-size:13px;font-weight:700;color:#0B7A75}
+.scale-row .spec{font-size:12px;color:#54625B;text-align:right;font-family:'JetBrains Mono','Fira Code',monospace}
+.r3{grid-template-columns:1.25fr .9fr 1fr}
+.sp{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:6px}
+.sp div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#54625B;font-weight:700}
+.sp i{display:block;width:26px;border-radius:5px;background:linear-gradient(180deg,#119A92,#0B3B2E)}
+.rad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rad div{height:62px;background:#E2F6EC;box-shadow:inset 0 0 0 1.5px #0B7A75;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#0B3B2E}
+.elev{display:grid;gap:16px}
+.elev div{height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:13px;font-weight:700}
+.r4{grid-template-columns:1.25fr 1fr}
+.gridvis{display:grid;gap:16px}
+.gv{display:flex;align-items:center;gap:18px}
+.gv .lab{width:120px;font-size:12.5px;font-weight:700}
+.gv .lab small{display:block;color:#78857E;font-weight:600;font-size:11.5px}
+.gv .cols{flex:1;height:54px;border-radius:10px;background:#F7F8F4;box-shadow:inset 0 0 0 1px #E2E8E4;display:grid;gap:8px;padding:0 18px}
+.gv .cols i{background:rgba(17,154,146,.16);box-shadow:inset 0 0 0 1px rgba(17,154,146,.35)}
+.icons{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.icons span{height:62px;border-radius:14px;background:#F1F6F2;display:grid;place-items:center;color:#0B3B2E;position:relative}
+.icons span .i{width:24px;height:24px}
+.icons span.on{background:#0B3B2E;color:#9BE8C9}
+.note{font-size:12.5px;color:#54625B;margin-top:14px;line-height:1.5}
+</style></head>
+<body class="board" data-img="../site/assets/img/">
+<div class="bh"><div class="t"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg>Buyback Device<i></i><span>Design system v1.0</span></div><div class="r"><b>Foundations</b>colour · type · space · grid · icons<em>15 / 16</em></div></div>
+
+<div class="grid r1">
+  <div class="card-b"><div class="lbl">Brand mark</div>
+    <div class="brand-tiles">
+      <div class="bt big"><span class="logo"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg><span>Buyback<em> Device</em></span></span></div>
+      <div class="bt dark"><span class="logo"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg><span>Buyback<em style="color:#9BE8C9"> Device</em></span></span></div>
+      <div class="bt icon"><svg viewBox="0 0 40 40"><use href="#logo-mark"/></svg></div>
+    </div>
+    <p class="clear">The renewal loop wraps a growing leaf: a device sold back to us returns as a second life. Minimum size 24 px; clear space = height of the leaf.</p>
+  </div>
+  <div class="card-b"><div class="lbl">Colour<small>Nature greens + teal on white · WCAG AA for all text pairs</small></div>
+    <div class="rowlbl">Brand</div>
+    <div class="swrow">
+      <div class="sw2"><i style="background:#06211A"></i><div><b>Forest 950</b><span class="tok">#06211A</span></div></div>
+      <div class="sw2"><i style="background:#0B3B2E"></i><div><b>Forest 800</b><span class="tok">#0B3B2E</span><span class="use">primary</span></div></div>
+      <div class="sw2"><i style="background:#13694F"></i><div><b>Green 600</b><span class="tok">#13694F</span><span class="use">hover</span></div></div>
+      <div class="sw2"><i style="background:#2FBF83"></i><div><b>Leaf 400</b><span class="tok">#2FBF83</span><span class="use">eco</span></div></div>
+      <div class="sw2"><i style="background:#0B7A75"></i><div><b>Teal 600</b><span class="tok">#0B7A75</span><span class="use">select</span></div></div>
+      <div class="sw2"><i style="background:#9BE8C9"></i><div><b>Mint 300</b><span class="tok">#9BE8C9</span><span class="use">on dark</span></div></div>
+      <div class="sw2"><i style="background:#D3EFEB"></i><div><b>Teal 100</b><span class="tok">#D3EFEB</span><span class="use">tint</span></div></div>
+    </div>
+    <div class="rowlbl">Surfaces, text &amp; feedback</div>
+    <div class="swrow">
+      <div class="sw2"><i style="background:#FFFFFF"></i><div><b>White</b><span class="tok">#FFFFFF</span><span class="use">page</span></div></div>
+      <div class="sw2"><i style="background:#F1F6F2"></i><div><b>Sage 50</b><span class="tok">#F1F6F2</span><span class="use">tiles</span></div></div>
+      <div class="sw2"><i style="background:#F7F8F4"></i><div><b>Paper</b><span class="tok">#F7F8F4</span><span class="use">panels</span></div></div>
+      <div class="sw2"><i style="background:#0E1A16"></i><div><b>Ink 900</b><span class="tok">#0E1A16</span><span class="use">text</span></div></div>
+      <div class="sw2"><i style="background:#54625B"></i><div><b>Ink 500</b><span class="tok">#54625B</span><span class="use">body</span></div></div>
+      <div class="sw2"><i style="background:#E39A2D"></i><div><b>Amber 500</b><span class="tok">#E39A2D</span><span class="use">stars</span></div></div>
+      <div class="sw2"><i style="background:#C94A33"></i><div><b>Coral 600</b><span class="tok">#C94A33</span><span class="use">deals</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid" style="margin-top:24px"><div class="card-b"><div class="lbl">Typography<small>Plus Jakarta Sans for UI · Instrument Serif Italic for one accent word per headline</small></div>
+  <div class="type">
+    <div>
+      <div class="fam"><div class="aa">Aa</div><b>Plus Jakarta Sans</b><p>Headlines, UI, prices. Tabular figures for every ₹ amount.</p><div class="w"><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span></div></div>
+      <div class="fam"><div class="aa s">Aa</div><b>Instrument Serif Italic</b><p>Accent only: "second life", "verify", "already exists".</p></div>
+    </div>
+    <div>
+      <div class="scale-row"><span class="nm">Display</span><span style="font-size:56px;line-height:1.05;font-weight:700;letter-spacing:-.04em">Premium tech, <span class="serif" style="color:#0B7A75;font-size:1.08em">renewed.</span></span><span class="spec">64/68 · 700 · −4%</span></div>
+      <div class="scale-row"><span class="nm">Heading 1</span><span style="font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.035em">This week's best deals</span><span class="spec">44/48 · 700 · −3.5%</span></div>
+      <div class="scale-row"><span class="nm">Heading 2</span><span style="font-size:28px;font-weight:700;letter-spacing:-.03em">Certified quality you can verify</span><span class="spec">36/40 · 700 · −3%</span></div>
+      <div class="scale-row"><span class="nm">Heading 3</span><span style="font-size:22px;font-weight:700;letter-spacing:-.02em">Your configuration</span><span class="spec">24/30 · 700 · −2%</span></div>
+      <div class="scale-row"><span class="nm">Body large</span><span style="font-size:18px;color:#54625B">Every laptop is inspected inch by inch and ships with a passport.</span><span class="spec">18/28 · 400</span></div>
+      <div class="scale-row"><span class="nm">Body · Small</span><span style="font-size:15px;color:#28362F">Free delivery by Thu, 10 Dec <span style="font-size:13px;color:#78857E;margin-left:10px">Inclusive of all taxes</span></span><span class="spec">15/24 · 13/20</span></div>
+      <div class="scale-row"><span class="nm">Price</span><span><span class="price num" style="font-size:36px">₹1,23,999</span> <s class="num" style="color:#78857E;font-size:15px;margin-left:8px">₹2,39,900</s> <span class="save" style="font-size:14px;margin-left:8px">Save ₹1,15,901</span></span><span class="spec">40/44 · 800 · lakh format</span></div>
+      <div class="scale-row"><span class="nm">Overline</span><span class="eyebrow">Shop by category</span><span class="spec">12/16 · 700 · +14% caps</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="grid r3" style="margin-top:24px">
+  <div class="card-b"><div class="lbl">Spacing<small>8-pt scale, 4 for fine tuning</small></div>
+    <div class="sp"><div><i style="height:4px"></i>4</div><div><i style="height:8px"></i>8</div><div><i style="height:12px"></i>12</div><div><i style="height:16px"></i>16</div><div><i style="height:24px"></i>24</div><div><i style="height:32px"></i>32</div><div><i style="height:48px"></i>48</div><div><i style="height:64px"></i>64</div><div><i style="height:96px"></i>96</div><div><i style="height:128px"></i>128</div></div>
+    <p class="note">Section rhythm 96 desktop / 56 mobile · card padding 24–32 · control height 40 / 48 / 56.</p></div>
+  <div class="card-b"><div class="lbl">Radius</div>
+    <div class="rad"><div style="border-radius:6px">6 · xs</div><div style="border-radius:10px">10 · sm</div><div style="border-radius:14px">14 · md</div><div style="border-radius:20px">20 · lg</div><div style="border-radius:28px">28 · xl</div><div style="border-radius:99px">pill</div></div></div>
+  <div class="card-b" style="background:#F1F6F2"><div class="lbl">Elevation</div>
+    <div class="elev"><div style="box-shadow:var(--e1)">e1 · resting<span class="tok">chips, icons</span></div><div style="box-shadow:var(--e2)">e2 · hover<span class="tok">cards, labels</span></div><div style="box-shadow:var(--e3)">e3 · floating<span class="tok">passport, menus</span></div></div></div>
+</div>
+
+<div class="grid r4" style="margin-top:24px">
+  <div class="card-b"><div class="lbl">Grid &amp; breakpoints</div>
+    <div class="gridvis">
+      <div class="gv"><span class="lab">Desktop 1440<small>12 col · 24 gutter · 64 margin</small></span><span class="cols" style="grid-template-columns:repeat(12,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="gv"><span class="lab">Tablet 768<small>8 col · 20 gutter · 32 margin</small></span><span class="cols" style="grid-template-columns:repeat(8,1fr);margin-right:30%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="gv"><span class="lab">Mobile 390<small>4 col · 12 gutter · 16 margin</small></span><span class="cols" style="grid-template-columns:repeat(4,1fr);margin-right:62%"><i></i><i></i><i></i><i></i></span></div>
+    </div></div>
+  <div class="card-b"><div class="lbl">Iconography<small>24 px grid · 1.75 stroke · round caps</small></div>
+    <div class="icons" id="icons"></div></div>
+</div>
+<script src="../site/assets/app.js"></script>
+<script>
+document.getElementById('icons').innerHTML=['laptop','phone','tablet','desktop','watch','buds','parts','search','shield','battery','leaf','loop','truck','card','scan','award'].map((n,k)=>`<span class="${k===9?'on':''}"><svg class="i"><use href="#i-${n}"/></svg></span>`).join('');
+</script>
+</body></html>
